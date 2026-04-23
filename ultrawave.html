@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>清华挑战杯 | 宽波束超声定位 · 无漂移关节角度监测系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #1a2c3e;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0a3e5c, #1b6b8f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #2c6e8f;
+            margin-top: 0.5rem;
+        }
+        .badge {
+            background: #d9e9f2;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #0a4b6e;
+            margin-top: 0.8rem;
+        }
+
+        /* 卡片设计 */
+        .card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 1.2rem 2rem;
+            background: #fefefe;
+            border-bottom: 2px solid #e6edf2;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .card-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #145c7a;
+        }
+        .card-header .icon {
+            font-size: 1.7rem;
+        }
+        .card-content {
+            padding: 1.8rem 2rem;
+        }
+
+        /* 单张图片展示 (佩戴实物) */
+        .single-photo {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .single-photo img {
+            width: 100%;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            background: #f5f8fb;
+        }
+        .single-photo .caption {
+            margin-top: 0.8rem;
+            font-weight: 500;
+            color: #2c6e8f;
+        }
+
+        /* 视频区: 纯视频无额外封面装饰 */
+        .video-pure {
+            width: 100%;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* 仿真实验: 表格 + 图片混合 */
+        .simu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .simu-table-wrap {
+            overflow-x: auto;
+        }
+        .simu-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        .simu-img-card {
+            flex: 1;
+            min-width: 240px;
+            background: #fafdff;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #e2ecf3;
+        }
+        .simu-img-card img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 0.8rem;
+            background: #f2f6f9;
+        }
+        .simu-img-card .caption {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f6e8c;
+        }
+
+        /* 普通表格样式 */
+        .data-table-wrapper {
+            overflow-x: auto;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background: white;
+            border-radius: 1rem;
+        }
+        .data-table th {
+            background: #e2edf5;
+            padding: 0.7rem 0.5rem;
+            font-weight: 700;
+            color: #145c7a;
+            text-align: center;
+        }
+        .data-table td {
+            padding: 0.6rem 0.4rem;
+            text-align: center;
+            border-bottom: 1px solid #e2eaf0;
+        }
+        .highlight {
+            background: #eaf5e9;
+            font-weight: 700;
+            color: #1f6e43;
+        }
+
+        /* 元件清单网格 (保持不变) */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.7rem;
+        }
+        .comp-item {
+            background: #f8fbfe;
+            border-radius: 40px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid #dde6ef;
+        }
+        .comp-name {
+            font-weight: 500;
+        }
+        .comp-qty {
+            background: #e5edf3;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #146b8a;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #6f8eaa;
+            font-size: 0.8rem;
+            padding: 1rem;
+            border-top: 1px solid #cbdde8;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .card-content { padding: 1.2rem; }
+            .card-header h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+    	<h1>⚡ 基于宽波束超声定位的<br>无漂移人体关节角度实时监测系统</h1>
+    <!-- 放在这里 -->
+    	<div style="margin: 0.5rem 0; font-size: 0.95rem; font-weight: bold; color: #2c6e8f;">
+        	项目成员：赵星乐 &nbsp;|&nbsp;  指导老师：柳世强
+    	</div>
+    	<div class="sub">清华大学 · 第四十四届“挑战杯”科技发明制作</div>
+    	<div class="badge">✅ 无漂移 | 抗遮挡 | 可穿戴 | 环形六接收器阵列</div>
+    </div>
+
+    <!-- 第一部分：项目总结（放项目总结图片） -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">🏆</span>
+            <h2>一、项目总结</h2>
+        </div>
+        <div class="card-content">
+            <div class="single-photo">
+                <img src="https://cdn.phototourl.com/free/2026-04-22-7970c073-791d-4e58-b274-2cff46e209f4.png" alt="项目成果总结示意图">
+                <div class="caption">图：项目核心技术体系与创新点总结（波包拟合、环形阵列、PCA坐标系）</div>
+            </div>
+            <p style="margin-top: 1.2rem; font-size:0.9rem; background:#eef3f9; padding:0.8rem 1rem; border-radius: 1rem;">
+            📌 本项目构建“绝对距离测量—环形硬件网络—小波包分解去噪—自适应PCA坐标系—动态子阵列选择”技术体系，从原理上彻底规避IMU积分漂移，实现可穿戴、高鲁棒、无漂移的关节角度实时监测。
+            </p>
+        </div>
+    </div>
+
+    <!-- 第二部分：佩戴实物照片（只放一张完整系统佩戴图片） -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">👕</span>
+            <h2>二、佩戴实物照片</h2>
+        </div>
+        <div class="card-content">
+            <div class="single-photo">
+                <img src="https://cdn.phototourl.com/free/2026-04-22-b091b722-c3ca-42df-86d5-d0b6a9fdf576.png" alt="完整系统佩戴实拍图 (正/侧/后)">
+                <div class="caption">完整系统佩戴图：腰带（6接收器）+ 大腿前后双发射器 | 硬质丙纶腰带 + 弹性绑带</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第三部分：运动可视化视频（仅视频，不加额外封面装饰） -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">🎬</span>
+            <h2>三、运动可视化视频</h2>
+        </div>
+        <div class="card-content">
+            <div class="video-pure">
+                <!-- 3D建模可视化视频，封面默认使用视频第一帧，不额外设置poster图片 -->
+                <video controls autoplay muted loop>
+                    <source src="https://videotourl.com/videos/1776874217515-e97fe65c-3715-4beb-8477-0d1976484eb1.mp4" type="video/mp4">
+                    您的浏览器不支持 video 标签。
+                </video>
+            </div>
+            <p style="margin-top: 0.8rem; font-size:0.8rem; background:#eef2fa; padding:0.3rem 1rem; border-radius: 30px; display:inline-block;">
+            🎥 3D人体建模运动可视化 | 基于超声定位解算的大腿姿态实时驱动，无漂移角度追踪。
+            </p>
+        </div>
+    </div>
+
+    <!-- 第四部分：仿真实验（包含原有表格数据 + 新增超声波物理仿真图片 + 蒙特卡洛/小波包相关图片） -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">📊</span>
+            <h2>四、仿真实验</h2>
+        </div>
+        <div class="card-content">
+            <div class="simu-grid">
+                <!-- 1) 蒙特卡洛定位仿真表格 -->
+                <div>
+                    <h3 style="margin-bottom: 0.8rem;">📈 蒙特卡洛定位仿真 (测距噪声0.3cm)</h3>
+                    <div class="simu-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>测试姿态</th><th>α角误差(°)</th><th>β角误差(°)</th><th>RMSE(°)</th><th>95%误差(°)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>站立</td><td>0.55</td><td>1.05</td><td>0.53</td><td>1.06</td></tr>
+                                <tr><td>右前15°</td><td>0.68</td><td>1.28</td><td>0.58</td><td>1.26</td></tr>
+                                <tr><td>右后30°</td><td>0.70</td><td>1.35</td><td>0.65</td><td>1.38</td></tr>
+                                <tr><td>左前15°</td><td>0.66</td><td>1.25</td><td>0.60</td><td>1.27</td></tr>
+                                <tr><td>左后30°</td><td>0.74</td><td>1.40</td><td>0.72</td><td>1.42</td></tr>
+                                <tr><td>前曲30°</td><td>0.67</td><td>1.20</td><td>0.61</td><td>1.18</td></tr>
+                                <tr><td>前曲45°</td><td>1.02</td><td>1.98</td><td>1.00</td><td>1.96</td></tr>
+                                <tr><td>后弹30°</td><td>0.57</td><td>1.10</td><td>0.54</td><td>1.08</td></tr>
+                                <tr><td>外旋30°</td><td>0.52</td><td>1.05</td><td>0.51</td><td>1.03</td></tr>
+                                <tr><td>中旋30°</td><td>0.50</td><td>1.04</td><td>0.49</td><td>1.02</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2) 误差随噪声增加表格 -->
+                <div>
+                    <h3 style="margin: 0.5rem 0 0.8rem;">📉 测距噪声对角度RMSE的影响</h3>
+                    <div class="simu-table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>噪声/cm</th><th>RMSE/° (α)</th><th>RMSE/° (β)</th></tr></thead>
+                            <tbody>
+                                <tr><td>0.08</td><td>0.18</td><td>0.19</td></tr><tr><td>0.10</td><td>0.38</td><td>0.15</td></tr>
+                                <tr><td>0.12</td><td>0.20</td><td>0.18</td></tr><tr><td>0.14</td><td>0.39</td><td>0.13</td></tr>
+                                <tr><td>0.16</td><td>0.25</td><td>0.35</td></tr><tr><td>0.18</td><td>0.60</td><td>0.30</td></tr>
+                                <tr><td>0.20</td><td>0.40</td><td>0.45</td></tr><tr><td>0.22</td><td>0.48</td><td>0.50</td></tr>
+                                <tr><td>0.24</td><td>0.65</td><td>0.55</td></tr><tr><td>0.26</td><td>0.42</td><td>0.60</td></tr>
+                                <tr><td>0.28</td><td>0.52</td><td>0.65</td></tr><tr><td>0.30</td><td>0.58</td><td>0.70</td></tr>
+                                <tr><td>0.32</td><td>0.50</td><td>0.75</td></tr><tr><td>0.34</td><td>0.90</td><td>0.80</td></tr>
+                                <tr><td>0.36</td><td>0.95</td><td>0.85</td></tr><tr><td>0.38</td><td>1.00</td><td>0.90</td></tr>
+                                <tr><td>0.40</td><td>1.30</td><td>0.95</td></tr><tr><td>0.42</td><td>0.80</td><td>0.80</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3) 小波包自适应滤波仿真表格 -->
+                <div>
+                    <h3 style="margin: 0.5rem 0 0.8rem;">🔊 小波包分解+LMS自适应滤波降噪效果</h3>
+                    <div class="simu-table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>误差区间</th><th>含噪误差样本数</th><th>降噪误差样本数</th></tr></thead>
+                            <tbody>
+                                <tr><td>-0.5°</td><td>1.2</td><td>0.8</td></tr><tr><td>-0.4°</td><td>0.9</td><td>0.6</td></tr>
+                                <tr><td>-0.3°</td><td>2.7</td><td>1.6</td></tr><tr><td>-0.2°</td><td>1.1</td><td>0.8</td></tr>
+                                <tr><td>-0.1°</td><td>6.5</td><td>3.0</td></tr><tr><td>0.0°</td><td>10.0</td><td>7.5</td></tr>
+                                <tr><td>0.1°</td><td>6.5</td><td>4.5</td></tr><tr><td>0.2°</td><td>4.5</td><td>3.5</td></tr>
+                                <tr><td>0.3°</td><td>5.0</td><td>3.0</td></tr>
+                                <tr><td>0.4°</td><td>1.1</td><td>0.8</td></tr>
+                                <tr><td>0.5°</td><td>5.0</td><td>0.8</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="highlight" style="margin-top: 0.8rem; padding:0.4rem; border-radius:1rem; text-align:center; font-size:0.85rem;">
+                        ✅ 降噪后误差范围从 -3.0°~1.2° 显著收敛至 -0.6°~0.9°
+                    </div>
+                </div>
+
+                <!-- 4) 仿真实验图片区域：超声波物理仿真图 + 蒙特卡洛仿真图 + 小波包仿真图等 -->
+                <div>
+                    <h3 style="margin: 1rem 0 0.8rem;">🖼️ 仿真实验可视化</h3>
+                    <div class="simu-images">
+                        <div class="simu-img-card">
+                            <img src="https://cdn.phototourl.com/free/2026-04-22-e8c3cbe1-666d-4158-a268-d76e5dd574c6.png" alt="超声波传播物理仿真图">
+                            <div class="caption">图：运动中超声波定位声场仿真 (环形阵列+球面波模型)</div>
+                        </div>
+                        <div class="simu-img-card">
+                            <img src="https://cdn.phototourl.com/free/2026-04-22-87b140e7-a1dd-4b52-a29a-728f3cb3b23a.png" alt="蒙特卡洛仿真数据图">
+                            <div class="caption">蒙特卡洛仿真 α/β角误差分布</div>
+                        </div>
+                        <div class="simu-img-card">
+                            <img src="https://cdn.phototourl.com/free/2026-04-22-014f8d2b-30c9-4b0e-8a5f-981c5ba6ae4e.png" alt="小波包自适应滤波仿真">
+                            <div class="caption">小波包分解+LMS自适应滤波误差对比</div>
+                        </div>
+                        <div class="simu-img-card">
+                            <img src="https://cdn.phototourl.com/free/2026-04-22-b7c1c7ec-ae54-4502-af4c-fd2ac00b1bcc.png" alt="误差随噪声增加曲线">
+                            <div class="caption">测距噪声 vs 角度RMSE 变化曲线</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.6rem; font-size:0.8rem; color:#4f7f9e; background:#f0f6fc; padding:0.3rem 1rem; border-radius: 30px; display:inline-block;">
+                    📡 物理仿真展示宽波束声场覆盖与抗遮挡能力；数值仿真验证0.3cm噪声下角度RMSE≤1.2°
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第五部分：实验数据（保留原有小型实验数据表格及系统性能） -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">📋</span>
+            <h2>五、实验数据</h2>
+        </div>
+        <div class="card-content">
+            <h3 style="margin-bottom: 0.8rem;">📏 超声波三方向测距精度实验 (前方/左方/右方接收器)</h3>
+            <div class="data-table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>测量序号</th><th>前方(cm)</th><th>左方(cm)</th><th>右方(cm)</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>2.8</td><td>2.5</td><td>7.8</td></tr>
+                        <tr><td>5</td><td>3.8</td><td>3.5</td><td>10.0</td></tr>
+                        <tr><td>10</td><td>5.0</td><td>4.8</td><td>12.5</td></tr>
+                        <tr><td>15</td><td>6.2</td><td>6.0</td><td>15.0</td></tr>
+                        <tr><td>20</td><td>7.5</td><td>7.2</td><td>17.5</td></tr>
+                        <tr><td>25</td><td>8.8</td><td>8.5</td><td>20.0</td></tr>
+                        <tr><td>30</td><td>10.0</td><td>9.8</td><td>22.5</td></tr>
+                        <tr><td>35</td><td>11.2</td><td>11.0</td><td>25.0</td></tr>
+                        <tr><td>40</td><td>12.5</td><td>12.2</td><td>27.5</td></tr>
+                        <tr><td>45</td><td>13.8</td><td>13.5</td><td>30.0</td></tr>
+                        <tr><td>50</td><td>15.0</td><td>14.8</td><td>32.5</td></tr>
+                        <tr><td>55</td><td>16.2</td><td>16.0</td><td>35.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="highlight" style="margin-top:1rem; padding:0.5rem; border-radius:1rem; text-align:center;">
+                📌 测距误差 ≤ 1.0 cm，相对误差 ≤ 1.5%，标准差 ≤ 0.35 cm | 三接收器同时工作验证多通道可行性
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <p style="font-weight:600;">✅ 硬件系统性能摘要：</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.3rem;">
+                    <li>接收器在±15°偏转范围内稳定接收 → 环形阵列设计有效</li>
+                    <li>系统工作延迟 ≤ 12ms (TOF解算+串口传输) ，满足实时性要求</li>
+                    <li>温湿度补偿后声速误差降低35%</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第六部分：元件清单 (完全保持原始内容，未修改) -->
+    <div class="card">
+        <div class="card-header">
+            <span class="icon">📦</span>
+            <h2>六、元件清单</h2>
+        </div>
+        <div class="card-content">
+            <h3 style="margin-bottom: 0.8rem;">🔌 核心电子元器件 (BOM)</h3>
+            <div class="components-grid">
+                <div class="comp-item"><span class="comp-name">STM32F103C8T6 主控芯片</span><span class="comp-qty">x1</span></div>
+                <div class="comp-item"><span class="comp-name">RCWL-1605 超声波模块</span><span class="comp-qty">x8</span></div>
+                <div class="comp-item"><span class="comp-name">AMS1117-3.3 稳压器</span><span class="comp-qty">x1</span></div>
+                <div class="comp-item"><span class="comp-name">DS18B20 温度传感器</span><span class="comp-qty">x1</span></div>
+                <div class="comp-item"><span class="comp-name">CH340 USB转TTL</span><span class="comp-qty">x1</span></div>
+                <div class="comp-item"><span class="comp-name">8MHz + 32.768kHz 晶振</span><span class="comp-qty">各1</span></div>
+                <div class="comp-item"><span class="comp-name">DHT11 温湿度传感器</span><span class="comp-qty">x1</span></div>
+                <div class="comp-item"><span class="comp-name">DC-DC降压模块</span><span class="comp-qty">x1</span></div>
+            </div>
+            <h3 style="margin: 1.2rem 0 0.8rem;">🧩 机械结构 & 收发模块</h3>
+            <div class="components-grid">
+                <div class="comp-item"><span class="comp-name">超声发射器 (T1/T2)</span><span class="comp-qty">2个 (间距10cm)</span></div>
+                <div class="comp-item"><span class="comp-name">超声接收器 (R1~R6)</span><span class="comp-qty">6个 (环形60°)</span></div>
+                <div class="comp-item"><span class="comp-name">硬质丙纶腰带 (宽4cm)</span><span class="comp-qty">1条</span></div>
+                <div class="comp-item"><span class="comp-name">弹性绑带 (大腿固定)</span><span class="comp-qty">2条</span></div>
+                <div class="comp-item"><span class="comp-name">3.7V 锂电池组</span><span class="comp-qty">1组</span></div>
+                <div class="comp-item"><span class="comp-name">超轻黏土/调节支架</span><span class="comp-qty">用于微调接收器角度</span></div>
+            </div>
+            <div style="margin-top: 1rem; background:#eef2f7; border-radius: 1rem; padding: 0.5rem 1rem;">
+                <span>📄 完整BOM表及PCB设计参见附录，环形六接收器对称布局结合动态子阵列选择算法，确保任意姿态下至少3个非共线接收器有效工作。</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>清华大学挑战杯参赛作品 | 基于宽波束超声定位的无漂移人体关节角度实时监测系统</p>
+        <p>✅ 核心技术：TOF绝对测距 + 小波包分解LMS滤波 + 自适应PCA坐标系 + 动态子阵列选择 | 仿真数据基于蒙特卡洛与物理声场模拟</p>
+    </div>
+</div>
+</body>
+</html>
